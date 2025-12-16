@@ -1,0 +1,11 @@
+ifconfig eth0 10.10.89.1/25 up
+ifconfig eth1 10.10.91.1/26 up
+# WAN
+ifconfig eth2 10.10.91.242/30 up  # A R8
+ifconfig eth3 10.10.92.25/30 up   # A R7
+ifconfig eth4 10.10.92.33/30 up   # A R3
+
+route add default gw 10.10.91.241 dev eth2
+route add -net 10.10.87.0/25 gw 10.10.92.26 dev eth3 # A R7
+route add -net 10.10.90.0/23 gw 10.10.92.26 dev eth3 # A R5 via R7
+route add -net 10.10.88.128/25 gw 10.10.92.34 dev eth4 # A R3

@@ -1,0 +1,13 @@
+# Interfaces LAN
+ifconfig eth0 10.10.91.65/26 up
+ifconfig eth1 10.10.85.1/24 up
+# Interfaces WAN
+ifconfig eth2 10.10.92.1/30 up    # A R6
+ifconfig eth3 10.10.92.5/30 up    # A R5
+
+# Routing (Todo lo que no es local va a R6 por defecto, excepto lo del sur via R5)
+route add default gw 10.10.92.2 dev eth2
+# Redes específicas via R5 (Sur Oeste)
+route add -net 10.10.90.128/25 gw 10.10.92.6 dev eth3
+route add -net 10.10.90.0/25 gw 10.10.92.6 dev eth3
+route add -net 10.10.87.0/25 gw 10.10.92.6 dev eth3

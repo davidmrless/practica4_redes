@@ -1,0 +1,17 @@
+ifconfig eth0 10.10.84.1/24 up
+ifconfig eth1 10.10.89.129/25 up
+ifconfig eth2 10.10.87.129/25 up
+# WAN
+ifconfig eth3 10.10.91.241/30 up  # A R9
+ifconfig eth4 10.10.91.245/30 up  # A R6
+ifconfig eth5 10.10.91.249/30 up  # A R10
+ifconfig eth6 10.10.91.253/30 up  # A R7
+
+# Rutas Calculadas (DIJKSTRA)
+route add -net 10.10.91.0/26 gw 10.10.91.242 dev eth3   # R9 (SW5)
+route add -net 10.10.89.0/25 gw 10.10.91.242 dev eth3   # R9 (SW6)
+route add -net 10.10.87.0/25 gw 10.10.91.242 dev eth3   # R7 via R9 (Costo 2 vs 3)
+route add -net 10.10.90.0/23 gw 10.10.91.242 dev eth3   # R5 via R9->R7
+route add -net 10.10.82.0/23 gw 10.10.91.246 dev eth4   # R6
+route add -net 10.10.80.0/23 gw 10.10.91.246 dev eth4   # R2 via R6
+route add -net 10.10.86.0/24 gw 10.10.91.250 dev eth5   # R4 via R10

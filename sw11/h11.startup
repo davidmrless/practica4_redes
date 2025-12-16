@@ -1,0 +1,2 @@
+ifconfig eth0 10.10.91.226/28 up
+route add default gw 10.10.91.225 dev eth0
